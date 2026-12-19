@@ -40,3 +40,86 @@ function formatarPreco(valor) {
     currency: "BRL"
   });
 }
+
+// Salva o estado atual do carrinho 
+function salvarCarrinho() {
+  localStorage.setItem("carrinho", JSON.stringify(carrinho));
+}
+
+// Calcula o valor total somando os preços 
+function calcularTotal() {
+  return carrinho.reduce((soma, item) => soma + item.preco, 0);
+}
+
+// 3. Renderiza os produtos da a vetrine  
+function renderizarProdutos() {
+  vitrineEl.innerHTML = "";
+
+  produtos.forEach((produto) => {
+    const card = document.createElement("article");
+    card.className = "card-jogo";
+
+    const img = document.createElement("img");
+    img.src = produto.imagem;
+    img.alt = produto.nome;
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = produto.nome;
+
+    const preco = document.createElement("p");
+    preco.className = "preco";
+    preco.textContent = formatarPreco(produto.preco);
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.textContent = "Adicionar ao Carrinho";
+    botao.addEventListener("click", () => adicionarAoCarrinho(produto.id));
+
+    card.append(img, titulo, preco, botao);
+    vitrineEl.appendChild(card);
+  });
+}
+
+// Adiciona um produto ao carrinho e localizar pelo id
+function adicionarAoCarrinho(idProduto) {
+  const jogoEncontrado = produtos.find((item) => item.id === idProduto);
+  if (!jogoEncontrado) return;
+
+  carrinho.push(jogoEncontrado);
+  salvarCarrinho();
+  renderizarCarrinho();
+}
+
+// Remove um item específico
+function removerDoCarrinho(indice) {
+  carrinho.splice(indice, 1);
+  salvarCarrinho();
+  renderizarCarrinho();
+}
+
+// Atualiza lista, valor total e resumo 
+function renderizarCarrinho() {
+  listaCarrinhoEl.innerHTML = "";
+  avisoCarrinhoEl.textContent = "";
+
+  carrinho.forEach((item, indice) => {
+    const li = document.createElement("li");
+    li.className = "item-carrinho";
+
+    const info = document.createElement("span");
+    info.textContent = `${item.nome} - ${formatarPreco(item.preco)}`;
+
+    const btnRemover = document.createElement("button");
+    btnRemover.type = "button";
+    btnRemover.className = "btn-remover";
+    btnRemover.textContent = "Remover";
+    btnRemover.addEventListener("click", () => removerDoCarrinho(indice));
+
+    li.append(info, btnRemover);
+    listaCarrinhoEl.appendChild(li);
+  });
+
+  const total = calcularTotal();
+  totalCarrinhoEl.textContent = `Total: ${formatarPreco(total)}`;
+  resumoCheckoutEl.textContent = `Total a pagar: ${formatarPreco(total)}`;
+}
