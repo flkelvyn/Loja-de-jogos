@@ -26,5 +26,34 @@
     </aside>
   </main>
 
+          <!-- Seção do pagamento-->
+  <section id="checkout" class="escondido">
+    <h2>Finalizar Pedido</h2>
+    <p id="resumo-checkout">Total a pagar: R$ 0,00</p>
+
+    <form id="form-checkout">
+      <label for="input-cep">CEP</label>
+      <div class="grupo-cep">
+        <input type="text" id="input-cep" maxlength="9" placeholder="Ex.: 30130010" />
+        <button id="btn-buscar-cep" type="button">Buscar CEP</button>
+      </div>
+      <p id="feedback-cep" class="mensagem"></p>
+
+      <label for="input-rua">Logradouro (Rua)</label>
+      <input type="text" id="input-rua" required />
+
+      <label for="input-bairro">Bairro</label>
+      <input type="text" id="input-bairro" required />
+
+      <label for="input-cidade-uf">Cidade/UF</label>
+      <input type="text" id="input-cidade-uf" required />
+
+      <label for="input-numero">Número da residência</label>
+      <input type="text" id="input-numero" required />
+
+      <button type="submit">Confirmar Pedido</button>
+    </form>
+  </section>
+
 </body>
 </html>
