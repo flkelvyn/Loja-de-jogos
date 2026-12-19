@@ -1,0 +1,41 @@
+/* evitar tamanhos inesperados */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tema escuro geral  */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #111318;
+  color: #f1f5f9;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+header,
+footer {
+  background-color: #191d26;
+  color: #ffffff;
+  padding: 16px 20px;
+  text-align: center;
+  border-bottom: 1px solid #2b3240;
+}
+
+footer {
+  border-top: 1px solid #2b3240;
+  border-bottom: none;
+  margin-top: 32px;
+}
+
+/* vitrine à esquerda e carrinho à direita no desktop */
+.container {
+  max-width: 1120px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
