@@ -1,61 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marketplace jogos</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css">
     <script src="./script.js" defer></script>
 </head>
 <body>
-     <h1>Loja de Jogos</h1>
-    <p>Venha ver nossos jogos</p>
+  <header>
+    <h1>Loja de Jogos</h1>
+    <p>Venha conhecer nossos jogos</p>
   </header>
  
   <main class="container">
     <!--sessao de jogos -->
     <section id="vitrine" aria-label="Vitrine de jogos"></section>
 
-        <!-- Carrinho de compras -->
-    <aside id="carrinho">
-      <h2>Carrinho</h2>
-      <ul id="lista-carrinho"></ul>
-      <p id="total-carrinho">Total: R$ 0,00</p>
-      <button id="btn-finalizar" type="button">Finalizar Compra</button>
-      <p id="aviso-carrinho" class="mensagem"></p>
-    </aside>
+    <div class="coluna-lateral">
+      <!-- Carrinho de compras -->
+      <aside id="carrinho">
+        <h2>Carrinho</h2>
+        <ul id="lista-carrinho"></ul>
+        <p id="total-carrinho">Total: R$ 0,00</p>
+        <button id="btn-finalizar" type="button">Finalizar Compra</button>
+        <p id="aviso-carrinho" class="mensagem"></p>
+      </aside>
+
+      <!-- Seção do pagamento-->
+      <section id="checkout" class="escondido">
+        <h2>Finalizar Pedido</h2>
+        <p id="resumo-checkout">Total a pagar: R$ 0,00</p>
+
+        <form id="form-checkout">
+          <label for="input-cep">CEP</label>
+          <div class="grupo-cep">
+            <input type="text" id="input-cep" maxlength="9" placeholder="Ex.: 30130010" />
+            <button id="btn-buscar-cep" type="button">Buscar CEP</button>
+          </div>
+          <p id="feedback-cep" class="mensagem"></p>
+
+          <label for="input-rua">Logradouro (Rua)</label>
+          <input type="text" id="input-rua" required />
+
+          <label for="input-bairro">Bairro</label>
+          <input type="text" id="input-bairro" required />
+
+          <label for="input-cidade-uf">Cidade/UF</label>
+          <input type="text" id="input-cidade-uf" required />
+
+          <label for="input-numero">Número da residência</label>
+          <input type="text" id="input-numero" required />
+
+          <button type="submit">Confirmar Pedido</button>
+        </form>
+      </section>
+    </div>
   </main>
 
-          <!-- Seção do pagamento-->
-  <section id="checkout" class="escondido">
-    <h2>Finalizar Pedido</h2>
-    <p id="resumo-checkout">Total a pagar: R$ 0,00</p>
-
-    <form id="form-checkout">
-      <label for="input-cep">CEP</label>
-      <div class="grupo-cep">
-        <input type="text" id="input-cep" maxlength="9" placeholder="Ex.: 30130010" />
-        <button id="btn-buscar-cep" type="button">Buscar CEP</button>
-      </div>
-      <p id="feedback-cep" class="mensagem"></p>
-
-      <label for="input-rua">Logradouro (Rua)</label>
-      <input type="text" id="input-rua" required />
-
-      <label for="input-bairro">Bairro</label>
-      <input type="text" id="input-bairro" required />
-
-      <label for="input-cidade-uf">Cidade/UF</label>
-      <input type="text" id="input-cidade-uf" required />
-
-      <label for="input-numero">Número da residência</label>
-      <input type="text" id="input-numero" required />
-
-      <button type="submit">Confirmar Pedido</button>
-    </form>
-  </section>
-
-      <!-- Mensagem realizado o pagamento -->
+  <!-- Mensagem realizado o pagamento -->
   <section id="mensagem-pedido" class="escondido">
     <p id="texto-confirmacao"></p>
   </section>

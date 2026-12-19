@@ -23,6 +23,15 @@ footer {
   border-bottom: 1px solid #2b3240;
 }
 
+header {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
 footer {
   border-top: 1px solid #2b3240;
   border-bottom: none;
@@ -38,6 +47,13 @@ footer {
   grid-template-columns: 2.2fr 1fr;
   gap: 20px;
   align-items: start;
+}
+
+/* Coluna lateral para carrinho e checkout ficarem juntos */
+.coluna-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 /* Grade responsiva de jogos com CSS Grid */
@@ -110,12 +126,7 @@ button:hover {
   border: 1px solid #2e3646;
   border-radius: 8px;
   padding: 16px;
-}
-
-#checkout,
-#mensagem-pedido {
-  max-width: 620px;
-  margin: 20px auto;
+  width: 100%;
 }
 
 #lista-carrinho {
@@ -172,6 +183,15 @@ input:focus {
 .grupo-cep {
   display: flex;
   gap: 8px;
+  align-items: center;
+}
+
+.grupo-cep input {
+  flex: 1;
+}
+
+.grupo-cep button {
+  white-space: nowrap;
 }
 
 .mensagem {
